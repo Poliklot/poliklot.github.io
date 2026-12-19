@@ -1,0 +1,79 @@
+{
+  "name": "Actoglyph",
+  "formerly": "DFC Bridge",
+  "source": "https://github.com/Poliklot/actoglyph",
+  "skill": "SKILL.md",
+  "runtime": "node >=22.23.4",
+  "cli": "actoglyph.mjs",
+  "mcp": {
+    "server": "actoglyph-mcp.mjs",
+    "transport": "stdio",
+    "command": "node",
+    "args": [
+      "actoglyph-mcp.mjs",
+      "<bundle.json>"
+    ],
+    "tools": [
+      "actoglyph_index",
+      "actoglyph_plan",
+      "actoglyph_inspect",
+      "actoglyph_draft"
+    ],
+    "readOnly": true
+  },
+  "commands": [
+    "demo auto",
+    "demo manual",
+    "inspect",
+    "inspect <bridgeKey>",
+    "plan",
+    "plan <bridgeKey>",
+    "bind",
+    "draft"
+  ],
+  "input": "stdin JSON",
+  "output": "stdout JSON",
+  "maxBytes": 2097152,
+  "network": false,
+  "writes": false,
+  "exits": {
+    "0": "linked",
+    "1": "partial-or-unverified",
+    "2": "rejected"
+  },
+  "runtimeApproval": false,
+  "files": {
+    "actoglyph.mjs": {
+      "bytes": 1326422,
+      "sha256": "aea8d8c1b775703a5596428e8c7a64f4821e24a77f5c16ce5feefb378af25965"
+    },
+    "actoglyph-mcp.mjs": {
+      "bytes": 2686464,
+      "sha256": "b93b82b02741b714e67c0d15de8bc572d016b20b1d60acb6269481229439f827"
+    },
+    "SKILL.md": {
+      "bytes": 7547,
+      "sha256": "71926c1e776a8c3778f1c46618a1fdceaf53bf94e5dc853810956c545bde0226"
+    },
+    "examples/auto-actoglyph.json": {
+      "bytes": 15616,
+      "sha256": "b25681ce2573faefe6a52c9d472077960722db99f19d0c6aaab3de3ae666eebe"
+    },
+    "examples/manual-actoglyph.json": {
+      "bytes": 15615,
+      "sha256": "a7f90b592c82e53d28b53cafe493607dc3608e534265a69c64cf5d56a266de06"
+    },
+    "schema/bridge.schema.json": {
+      "bytes": 40526,
+      "sha256": "d6c25664161d906129d03fee645aa84edcd37cd5c40de43e52eeffe10b09706e"
+    },
+    "schema/contract-association.schema.json": {
+      "bytes": 2729,
+      "sha256": "537ac6e43087375531d2ab4d414124b841e5e3dbc238bf4e2a4be4b5e7277710"
+    },
+    "schema/handoff.schema.json": {
+      "bytes": 23760,
+      "sha256": "17423925d4125f39ad5ad17c59537c7460f9f1aabc522df89d14ef45cb0cdb0b"
+    }
+  }
+}

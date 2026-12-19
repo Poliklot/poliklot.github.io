@@ -1,0 +1,614 @@
+{
+  "association": {
+    "contexts": [
+      {
+        "contextId": "home-wide",
+        "rootId": "10:5"
+      },
+      {
+        "contextId": "home-narrow",
+        "rootId": "10:8"
+      }
+    ],
+    "contractRevision": "support-1",
+    "contractSha256": "cb273b2aeb55ebb50a2fa74ace1d452297c6e3a00ebedc36207b3b5644277718",
+    "format": "dfc-bridge-contract-association",
+    "schemaVersion": 1,
+    "scope": {
+      "kind": "page",
+      "rootIds": [
+        "10:5",
+        "10:8"
+      ]
+    },
+    "snapshotRevision": "a104c1b8dc050b2230b8614c9d5f8bad3151b812628283c71428efcb8bd7a584",
+    "source": {
+      "figmaPageId": "0:1",
+      "fileKey": "SyntheticFile"
+    }
+  },
+  "contract": {
+    "$schema": "https://poliklot.github.io/bridge-design-methodology/schema/bridge.schema.json",
+    "bridge": {
+      "context": {
+        "page": "home",
+        "project": "Synthetic association example",
+        "route": "/"
+      },
+      "contractVersion": "0.2.0",
+      "data": {
+        "displays": [
+          {
+            "displayId": "hero",
+            "purpose": "Show support availability",
+            "source": {
+              "dataset": "synthetic-support-hours",
+              "owner": "synthetic-designer"
+            },
+            "states": [
+              "loading",
+              "available",
+              "unavailable",
+              "failed"
+            ]
+          }
+        ]
+      },
+      "identity": {
+        "elements": [
+          {
+            "bridgeKey": "home",
+            "designInstance": {
+              "designInstanceKey": "home-source",
+              "sourceNodes": [
+                {
+                  "contextId": "home-wide",
+                  "layerPath": "Home [page=home] [bp=1440]",
+                  "nodeId": "10:5"
+                },
+                {
+                  "contextId": "home-narrow",
+                  "layerPath": "Home [page=home] [bp=375]",
+                  "nodeId": "10:8"
+                }
+              ]
+            },
+            "role": {
+              "kind": "page"
+            }
+          },
+          {
+            "bridgeKey": "hero",
+            "designInstance": {
+              "designInstanceKey": "hero-source",
+              "sourceNodes": [
+                {
+                  "contextId": "home-wide",
+                  "layerPath": "Home / Hero [section=hero]",
+                  "nodeId": "10:4"
+                },
+                {
+                  "contextId": "home-narrow",
+                  "layerPath": "Home / Hero [section=hero]",
+                  "nodeId": "10:7"
+                }
+              ]
+            },
+            "role": {
+              "kind": "section"
+            }
+          },
+          {
+            "bridgeKey": "contact",
+            "designInstance": {
+              "designInstanceKey": "contact-source",
+              "sourceNodes": [
+                {
+                  "contextId": "home-wide",
+                  "layerPath": "Home / Hero / Contact",
+                  "nodeId": "10:3"
+                },
+                {
+                  "contextId": "home-narrow",
+                  "layerPath": "Home / Hero / Contact",
+                  "nodeId": "10:6"
+                }
+              ]
+            },
+            "role": {
+              "kind": "control"
+            },
+            "template": {
+              "sourceComponentId": "10:1",
+              "sourceComponentName": "Reusable control",
+              "templateKey": "reusable-control"
+            }
+          }
+        ]
+      },
+      "interaction": {
+        "stateMachines": [
+          {
+            "id": "support-availability",
+            "initial": "loading",
+            "scope": "hero",
+            "states": [
+              "loading",
+              "available",
+              "unavailable",
+              "failed"
+            ],
+            "transitions": [
+              {
+                "event": "connection-restored",
+                "from": "failed",
+                "id": "online",
+                "to": "failed"
+              },
+              {
+                "event": "manual-retry",
+                "from": "failed",
+                "id": "retry",
+                "to": "loading"
+              },
+              {
+                "event": "request-failed",
+                "from": "loading",
+                "id": "failure",
+                "to": "failed"
+              },
+              {
+                "event": "support-open",
+                "from": "loading",
+                "id": "open",
+                "to": "available"
+              },
+              {
+                "event": "support-closed",
+                "from": "loading",
+                "id": "closed",
+                "to": "unavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "lifecycle": {
+        "contractRevision": "support-1",
+        "deviations": [],
+        "evidence": [],
+        "owners": {
+          "design": "synthetic-designer",
+          "implementation": "synthetic-developer"
+        },
+        "requirements": [
+          {
+            "id": "REQ-CONTACT",
+            "statement": "Resolve the authored contact action before implementing it.",
+            "status": "draft"
+          }
+        ],
+        "sourceRevision": "figma-version-synthetic-001",
+        "status": "draft",
+        "transferId": "home-transfer"
+      },
+      "methodologyVersion": "0.15.0",
+      "motion": {
+        "sequences": [
+          {
+            "driver": {
+              "source": "hero",
+              "type": "data"
+            },
+            "fallback": "Show static loading text",
+            "purpose": "Indicate pending request",
+            "reducedMotion": "Show static loading text",
+            "scenes": [
+              {
+                "content": "hero",
+                "id": "loading"
+              }
+            ],
+            "sequenceId": "support-loading"
+          }
+        ]
+      },
+      "openQuestions": [
+        {
+          "blocking": true,
+          "fallback": "Do not invent a route or working contact action.",
+          "id": "contact-action",
+          "owner": "synthetic-designer",
+          "question": "Which authored action should the contact control perform?",
+          "reviewAt": "contract gate",
+          "scope": [
+            "contact"
+          ],
+          "status": "open"
+        }
+      ],
+      "responsive": {
+        "contexts": [
+          {
+            "driver": "viewport",
+            "id": "home-wide",
+            "width": 1440
+          },
+          {
+            "driver": "viewport",
+            "id": "home-narrow",
+            "width": 375
+          }
+        ],
+        "defaultPolicy": "same-tree"
+      },
+      "rulesVersion": "0.5.1",
+      "source": {
+        "documentId": "SyntheticFile",
+        "revision": "figma-version-synthetic-001",
+        "tool": "Figma"
+      },
+      "structure": {
+        "contexts": [
+          {
+            "id": "home-wide",
+            "rootIdentity": "home",
+            "tree": {
+              "children": [
+                {
+                  "children": [
+                    "contact"
+                  ],
+                  "identity": "hero"
+                }
+              ],
+              "identity": "home"
+            }
+          },
+          {
+            "id": "home-narrow",
+            "rootIdentity": "home",
+            "tree": {
+              "children": [
+                {
+                  "children": [
+                    "contact"
+                  ],
+                  "identity": "hero"
+                }
+              ],
+              "identity": "home"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "snapshot": {
+    "coverage": {
+      "componentVariants": "not-exported",
+      "content": "not-checked",
+      "instanceInteriors": "atomic",
+      "runtime": "not-checked",
+      "unavailable": []
+    },
+    "dependencies": [
+      {
+        "children": [],
+        "figmaPageId": "0:1",
+        "id": "10:1",
+        "identity": "name:Reusable control",
+        "mainComponentId": null,
+        "name": "Reusable control [control]",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "visible": true,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": "10:2",
+        "supportsChildren": true,
+        "tags": {
+          "control": [
+            true
+          ]
+        },
+        "type": "COMPONENT"
+      },
+      {
+        "children": [
+          "10:1"
+        ],
+        "figmaPageId": "0:1",
+        "id": "10:2",
+        "identity": "name:UI Kit",
+        "mainComponentId": null,
+        "name": "UI Kit",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "visible": true,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": null,
+        "supportsChildren": true,
+        "tags": {},
+        "type": "COMPONENT_SET"
+      }
+    ],
+    "format": "dfc-bridge-handoff",
+    "generator": {
+      "pluginVersion": "0.10.0",
+      "validatorVersion": "0.5.1"
+    },
+    "nodes": [
+      {
+        "children": [],
+        "figmaPageId": "0:1",
+        "id": "10:3",
+        "identity": "name:Contact",
+        "mainComponentId": "10:1",
+        "name": "Contact",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "strokeWeight": 5,
+          "strokes": [],
+          "visible": true,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": "10:4",
+        "supportsChildren": true,
+        "tags": {},
+        "type": "INSTANCE"
+      },
+      {
+        "children": [
+          "10:3"
+        ],
+        "figmaPageId": "0:1",
+        "id": "10:4",
+        "identity": "section:hero",
+        "mainComponentId": null,
+        "name": "Hero [section=hero]",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "visible": true,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": "10:5",
+        "supportsChildren": true,
+        "tags": {
+          "section": [
+            "hero"
+          ]
+        },
+        "type": "FRAME"
+      },
+      {
+        "children": [
+          "10:4"
+        ],
+        "figmaPageId": "0:1",
+        "id": "10:5",
+        "identity": "page:home",
+        "mainComponentId": null,
+        "name": "Home [page=home] [route=/] [view=default] [bp=1440]",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "visible": true,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": null,
+        "supportsChildren": true,
+        "tags": {
+          "bp": [
+            "1440"
+          ],
+          "page": [
+            "home"
+          ],
+          "route": [
+            "/"
+          ],
+          "view": [
+            "default"
+          ]
+        },
+        "type": "FRAME"
+      },
+      {
+        "children": [],
+        "figmaPageId": "0:1",
+        "id": "10:6",
+        "identity": "name:Contact",
+        "mainComponentId": "10:1",
+        "name": "Contact",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "strokeWeight": 5,
+          "strokes": [],
+          "visible": true,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": "10:7",
+        "supportsChildren": true,
+        "tags": {},
+        "type": "INSTANCE"
+      },
+      {
+        "children": [
+          "10:6"
+        ],
+        "figmaPageId": "0:1",
+        "id": "10:7",
+        "identity": "section:hero",
+        "mainComponentId": null,
+        "name": "Hero [section=hero]",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "visible": true,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": "10:8",
+        "supportsChildren": true,
+        "tags": {
+          "section": [
+            "hero"
+          ]
+        },
+        "type": "FRAME"
+      },
+      {
+        "children": [
+          "10:7"
+        ],
+        "figmaPageId": "0:1",
+        "id": "10:8",
+        "identity": "page:home",
+        "mainComponentId": null,
+        "name": "Home [page=home] [route=/] [view=default] [bp=375]",
+        "native": {
+          "height": 80,
+          "layoutMode": "VERTICAL",
+          "visible": true,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "parentId": null,
+        "supportsChildren": true,
+        "tags": {
+          "bp": [
+            "375"
+          ],
+          "page": [
+            "home"
+          ],
+          "route": [
+            "/"
+          ],
+          "view": [
+            "default"
+          ]
+        },
+        "type": "FRAME"
+      }
+    ],
+    "preflight": {
+      "breakpoints": [
+        "375",
+        "1440"
+      ],
+      "issues": [
+        {
+          "details": [
+            {
+              "figmaPageId": "0:1",
+              "label": "Explicit source component contract",
+              "meta": "source component / ComponentSet",
+              "nodeId": "10:1",
+              "nodeName": "Reusable control [control]"
+            }
+          ],
+          "figmaPageId": "0:1",
+          "figmaPageName": "Synthetic public example",
+          "message": "Button action is not set yet. Add [action=...] when known.",
+          "nodeId": "10:6",
+          "nodeName": "Contact",
+          "ruleId": "interaction.control-without-action",
+          "severity": "todo"
+        },
+        {
+          "details": [
+            {
+              "figmaPageId": "0:1",
+              "label": "Explicit source component contract",
+              "meta": "source component / ComponentSet",
+              "nodeId": "10:1",
+              "nodeName": "Reusable control [control]"
+            }
+          ],
+          "figmaPageId": "0:1",
+          "figmaPageName": "Synthetic public example",
+          "message": "Button action is not set yet. Add [action=...] when known.",
+          "nodeId": "10:3",
+          "nodeName": "Contact",
+          "ruleId": "interaction.control-without-action",
+          "severity": "todo"
+        }
+      ],
+      "mode": "page",
+      "pageId": "home",
+      "rootCount": 2,
+      "roots": [
+        {
+          "bp": "375",
+          "figmaPageId": "0:1",
+          "figmaPageName": "Synthetic public example",
+          "label": "default / 375",
+          "nodeId": "10:8",
+          "nodeName": "Home [page=home] [route=/] [view=default] [bp=375]",
+          "route": "/",
+          "view": "default"
+        },
+        {
+          "bp": "1440",
+          "figmaPageId": "0:1",
+          "figmaPageName": "Synthetic public example",
+          "label": "default / 1440",
+          "nodeId": "10:5",
+          "nodeName": "Home [page=home] [route=/] [view=default] [bp=1440]",
+          "route": "/",
+          "view": "default"
+        }
+      ],
+      "route": "/",
+      "scope": "page",
+      "status": "not-ready",
+      "summary": {
+        "errors": 0,
+        "todos": 2,
+        "warnings": 0
+      },
+      "title": "Home",
+      "views": [
+        "default"
+      ]
+    },
+    "revision": "a104c1b8dc050b2230b8614c9d5f8bad3151b812628283c71428efcb8bd7a584",
+    "schemaVersion": 1,
+    "scope": {
+      "completeness": "full",
+      "kind": "page",
+      "pageId": "home",
+      "rootIds": [
+        "10:8",
+        "10:5"
+      ]
+    },
+    "source": {
+      "figmaPageId": "0:1",
+      "figmaPageName": "Synthetic public example",
+      "fileKey": "SyntheticFile"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "dfc-bridge-contract-association",
+  "schemaVersion": 1,
+  "snapshotRevision": "a104c1b8dc050b2230b8614c9d5f8bad3151b812628283c71428efcb8bd7a584",
+  "contractSha256": "14687ffb94b694a3e56e5e0c7efd4daca3543d758d8b3b7caf918e82c6611ace",
+  "contractRevision": "support-2",
+  "source": {
+    "fileKey": "SyntheticFile",
+    "figmaPageId": "0:1"
+  },
+  "scope": {
+    "kind": "page",
+    "rootIds": [
+      "10:5",
+      "10:8"
+    ]
+  },
+  "contexts": [
+    {
+      "contextId": "home-wide",
+      "rootId": "10:5"
+    },
+    {
+      "contextId": "home-narrow",
+      "rootId": "10:8"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-# DFC Bridge legacy URL compatibility
+# Actoglyph legacy URL compatibility
 
-Generated from Poliklot/dfc-bridge v0.15.0 with npm run build:legacy. This directory only preserves published URLs; it is not a methodology source.
+Generated from https://github.com/Poliklot/actoglyph with npm run build:legacy. The contract version is 0.15.0. This directory preserves published URLs.
 
-HTML routes redirect to https://poliklot.github.io/dfc-bridge/, preserving query and fragment. Schema identifiers and JSON/image endpoints remain stable. Refresh this subtree from the next canonical release if those contracts change.
+HTML routes redirect to https://poliklot.github.io/actoglyph/, preserving query and fragment. Schema identifiers and JSON/image endpoints remain stable. Refresh this subtree from the next canonical release if those contracts change.
