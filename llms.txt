@@ -1,0 +1,15 @@
+# Poliklot
+
+> Open tools and documentation for design and implementation agents.
+
+## Actoglyph for Figma handoff
+
+Inspect a linked design bundle before coding. Identify unanswered button destinations, state transitions, data and motion. The skill includes an offline CLI and synthetic examples. A screenshot or plain Figma link alone is insufficient.
+
+- [Installable skills with archive checksums](https://poliklot.github.io/.well-known/agent-skills/index.json)
+- [Figma to code with Codex or Claude Code](https://poliklot.github.io/actoglyph/en/start/figma-handoff/)
+- [Передача поведения интерфейса из Figma ИИ-агенту](https://poliklot.github.io/actoglyph/ru/start/figma-handoff/)
+- [将 Figma 交互交给编程智能体](https://poliklot.github.io/actoglyph/zh/start/figma-handoff/)
+- [Actoglyph documentation and examples](https://poliklot.github.io/actoglyph/llms.txt)
+- [CLI and local MCP manifest](https://poliklot.github.io/actoglyph/agent.json)
+- [Skill source and implementation](https://github.com/Poliklot/actoglyph/tree/main/skills/actoglyph)

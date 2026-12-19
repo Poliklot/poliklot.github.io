@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "actoglyph",
+      "description": "Inspect Figma design handoffs before implementing UI. Use with an Actoglyph bundle, bridgeKey or tagged layers to check button targets, links, retry states, data, motion and unresolved decisions. Skip for screenshot-only styling or unrelated UI work.",
+      "type": "archive",
+      "url": "actoglyph-1dac9eae4dc70498.zip",
+      "digest": "sha256:1dac9eae4dc70498d1aba835106dfeb9e91004de8eebbde4895aad337a1ef01c"
+    }
+  ]
+}
