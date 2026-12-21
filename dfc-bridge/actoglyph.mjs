@@ -17034,6 +17034,28 @@ function inspectContractReference(consumerInput, templatePointer, referencedInpu
   }
 }
 
+// bin/usage.mjs
+var usage = {
+  example: [["demo", "auto"], ["inspect", "hero"]],
+  purpose: "Pass a Figma design contract between AI agents. Bind a snapshot, inspect exact identities and plan implementation around unresolved decisions.",
+  runtime: "node >=22.23.4",
+  commands: ["demo auto", "demo manual", "inspect", "inspect <bridgeKey>", "plan", "plan <bridgeKey>", "bind", "draft", "--help"],
+  inputs: {
+    demo: "Synthetic example. No input.",
+    inspect: "Actoglyph bundle. Omit the key first, then select an exact key from identities.",
+    plan: "Bundle or {bundle, decision}. A keyed plan requires {bundle, reference}.",
+    bind: "{snapshot, contract, contexts}",
+    draft: "{bundle, proposal}"
+  },
+  input: "stdin JSON",
+  output: "stdout JSON",
+  maxBytes: 2097152,
+  network: false,
+  writes: false,
+  exits: { 0: "linked or informational", 1: "partial-or-unverified", 2: "rejected" },
+  runtimeApproval: false
+};
+
 // bin/draft.mjs
 var modules = /* @__PURE__ */ new Map([
   ["interaction", ["stateMachines", "id", (r) => r.scope]],
@@ -18047,9 +18069,11 @@ async function bind(input) {
 }
 try {
   const [command, key, ...extra] = process.argv.slice(2);
-  if (extra.length || key === "" || ["bind", "draft"].includes(command) && key !== void 0) throw new Error("invalid-arguments");
+  if (extra.length || key === "" || ["bind", "draft", "--help"].includes(command) && key !== void 0) throw new Error("invalid-arguments");
   let result, status;
-  if (command === "draft") {
+  if (command === "--help") {
+    result = usage;
+  } else if (command === "draft") {
     const input = JSON.parse(await stdin());
     if (!input || Object.keys(input).sort().join(",") !== "bundle,proposal") throw new Error("expected-bundle-proposal");
     result = await draftBehavior(input.bundle, input.proposal);
@@ -18082,11 +18106,11 @@ try {
     const { bundle, report } = await bind(source);
     result = bundle;
     status = report.status;
-  } else throw new Error("Usage: node bin/actoglyph.mjs demo manual|auto OR inspect [bridgeKey] < bundle.json OR plan < bundle.json OR bind < source.json OR draft < request.json");
+  } else throw new Error("Unknown command. Run the same script with --help for inputs and examples.");
   const bytes = JSON.stringify(result) + "\n";
   if (Buffer.byteLength(bytes) > MAX_CONTRACT_ASSOCIATION_BYTES) throw new Error("output-limit");
   process.stdout.write(bytes);
-  if (status !== "linked") process.exitCode = 1;
+  if (command !== "--help" && status !== "linked") process.exitCode = 1;
 } catch (error) {
   process.stderr.write(JSON.stringify({
     status: error.status || "invalid",
@@ -18097,5 +18121,3 @@ try {
   }) + "\n");
   process.exitCode = 2;
 }
-
-

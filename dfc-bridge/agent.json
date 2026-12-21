@@ -3,9 +3,32 @@
   "formerly": "DFC Bridge",
   "source": "https://github.com/Poliklot/actoglyph",
   "skill": "SKILL.md",
-  "runtime": "node >=22.23.4",
+  "skillIndex": ".well-known/agent-skills/index.json",
   "cli": "actoglyph.mjs",
+  "packages": {
+    "version": "1.0.1",
+    "npm": "actoglyph@1.0.1",
+    "npmArchive": "actoglyph.tgz",
+    "mcpb": "actoglyph.mcpb"
+  },
+  "marketplaces": {
+    "codex": "https://github.com/Poliklot/actoglyph/blob/main/.agents/plugins/marketplace.json",
+    "claudeCode": "https://github.com/Poliklot/actoglyph/blob/main/.claude-plugin/marketplace.json",
+    "plugin": "actoglyph@poliklot-actoglyph"
+  },
   "mcp": {
+    "name": "io.github.Poliklot/actoglyph",
+    "registry": "https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph",
+    "listing": "https://mcpservers.org/servers/poliklot/actoglyph",
+    "npx": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "actoglyph@1.0.1",
+        "mcp",
+        "<absolute-bundle-path>"
+      ]
+    },
     "server": "actoglyph-mcp.mjs",
     "transport": "stdio",
     "command": "node",
@@ -21,6 +44,18 @@
     ],
     "readOnly": true
   },
+  "example": [
+    [
+      "demo",
+      "auto"
+    ],
+    [
+      "inspect",
+      "hero"
+    ]
+  ],
+  "purpose": "Pass a Figma design contract between AI agents. Bind a snapshot, inspect exact identities and plan implementation around unresolved decisions.",
+  "runtime": "node >=22.23.4",
   "commands": [
     "demo auto",
     "demo manual",
@@ -29,31 +64,47 @@
     "plan",
     "plan <bridgeKey>",
     "bind",
-    "draft"
+    "draft",
+    "--help"
   ],
+  "inputs": {
+    "demo": "Synthetic example. No input.",
+    "inspect": "Actoglyph bundle. Omit the key first, then select an exact key from identities.",
+    "plan": "Bundle or {bundle, decision}. A keyed plan requires {bundle, reference}.",
+    "bind": "{snapshot, contract, contexts}",
+    "draft": "{bundle, proposal}"
+  },
   "input": "stdin JSON",
   "output": "stdout JSON",
   "maxBytes": 2097152,
   "network": false,
   "writes": false,
   "exits": {
-    "0": "linked",
+    "0": "linked or informational",
     "1": "partial-or-unverified",
     "2": "rejected"
   },
   "runtimeApproval": false,
   "files": {
+    "actoglyph.tgz": {
+      "bytes": 457183,
+      "sha256": "eb697e20bca005879f0158f27cf68a6eb7ee2e86a8df6581c79ca98c10dfd790"
+    },
+    "actoglyph.mcpb": {
+      "bytes": 348241,
+      "sha256": "8532d2359a245428bb1a878b6e139aa38d6e0c5616f2f188f034c68ab4768b73"
+    },
     "actoglyph.mjs": {
-      "bytes": 1326422,
-      "sha256": "aea8d8c1b775703a5596428e8c7a64f4821e24a77f5c16ce5feefb378af25965"
+      "bytes": 1327369,
+      "sha256": "8bc9e3b1c09894b5c61a4cbc5cb37f19b82e6b6e13cd7bd4d4604ebaf230d640"
     },
     "actoglyph-mcp.mjs": {
-      "bytes": 2686464,
-      "sha256": "b93b82b02741b714e67c0d15de8bc572d016b20b1d60acb6269481229439f827"
+      "bytes": 2687497,
+      "sha256": "661c33b342066757e5f2954fdbf78c901b7fed7815c64f50e95e0f35a372e71e"
     },
     "SKILL.md": {
-      "bytes": 7547,
-      "sha256": "71926c1e776a8c3778f1c46618a1fdceaf53bf94e5dc853810956c545bde0226"
+      "bytes": 8534,
+      "sha256": "5236e1b8a0614ba5f543f56f2695d946f36e25b2af9cfc7a1afed0ed91715769"
     },
     "examples/auto-actoglyph.json": {
       "bytes": 15616,

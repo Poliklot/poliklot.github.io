@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "actoglyph",
+      "description": "Prepare or consume a Figma handoff between an AI design agent and a coding agent. Use with tagged Figma layers, an Actoglyph bundle or a bridgeKey to bind interaction, data and motion to a snapshot, plan implementation and flag missing decisions. Skip unrelated UI work and screenshot-only styling.",
+      "type": "archive",
+      "url": "actoglyph-5e39d1f2e8b95d7d.zip",
+      "digest": "sha256:5e39d1f2e8b95d7d948cc7aa18298a7967cadf96ba768cfa130980cb5d297f75"
+    }
+  ]
+}

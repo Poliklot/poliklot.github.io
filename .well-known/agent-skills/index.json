@@ -3,10 +3,10 @@
   "skills": [
     {
       "name": "actoglyph",
-      "description": "Inspect Figma design handoffs before implementing UI. Use with an Actoglyph bundle, bridgeKey or tagged layers to check button targets, links, retry states, data, motion and unresolved decisions. Skip for screenshot-only styling or unrelated UI work.",
+      "description": "Prepare or consume a Figma handoff between an AI design agent and a coding agent. Use with tagged Figma layers, an Actoglyph bundle or a bridgeKey to bind interaction, data and motion to a snapshot, plan implementation and flag missing decisions. Skip unrelated UI work and screenshot-only styling.",
       "type": "archive",
-      "url": "actoglyph-1dac9eae4dc70498.zip",
-      "digest": "sha256:1dac9eae4dc70498d1aba835106dfeb9e91004de8eebbde4895aad337a1ef01c"
+      "url": "actoglyph-5e39d1f2e8b95d7d.zip",
+      "digest": "sha256:5e39d1f2e8b95d7d948cc7aa18298a7967cadf96ba768cfa130980cb5d297f75"
     }
   ]
 }
