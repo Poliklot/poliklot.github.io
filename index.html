@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Poliklot — Actoglyph и открытые проекты</title>
-    <meta name="description" content="Actoglyph от Poliklot помогает передать ИИ-агенту поведение интерфейса из Figma. Документация, примеры, плагин и инструменты для агентов." />
+    <meta name="description" content="Actoglyph — открытый формат передачи макета Figma между ИИ-агентами. ИИ-дизайнер готовит пакет, ИИ-разработчик строит план и отмечает недостающие решения." />
     <link rel="canonical" href="https://poliklot.github.io/" />
     <link rel="describedby" type="application/json" href="/actoglyph/agent.json" />
     <link rel="help" type="text/plain" href="/llms.txt" />
@@ -27,7 +27,9 @@
     <main>
       <section id="dfc-bridge" aria-labelledby="actoglyph">
         <h2 id="actoglyph"><img src="/actoglyph/assets/brand/actoglyph-mark.svg" width="36" height="36" alt="" />Actoglyph</h2>
-        <p>Что произойдёт при нажатии на кнопку? Откуда придут данные? Как откроется следующий экран? Actoglyph помогает описать это в макете Figma, чтобы ИИ-агент мог прочитать решения дизайнера и увидеть, какие вопросы остались открытыми.</p>
+        <p>ИИ-дизайнер связывает состояния, данные и анимацию со снимком Figma. ИИ-разработчик получает один файл Actoglyph и продолжает работу в новой сессии без истории переписки.</p>
+        <p><a href="/actoglyph/ru/start/figma-handoff/">Подключить Actoglyph к Codex или Claude Code</a> · <a href="/actoglyph/ru/#agents">Проверить на учебном пакете</a></p>
+        <p>План показывает, какие части можно реализовать независимо и где нужно уточнение. Если одно решение затрагивает несколько экранов, агент возвращает один вопрос со ссылками на все затронутые слои.</p>
         <nav aria-label="Документация Actoglyph">
           <ul>
             <li><a href="https://poliklot.github.io/actoglyph/ru/" lang="ru" hreflang="ru">Документация на русском</a></li>
@@ -35,10 +37,9 @@
             <li><a href="https://poliklot.github.io/actoglyph/zh/" lang="zh-CN" hreflang="zh-CN">中文文档</a></li>
           </ul>
         </nav>
-        <p><a href="/actoglyph/ru/check/">Actoglyph Assistant</a> помогает разметить макет и проверить поддерживаемые правила в Figma. Поведение готового приложения проверяют отдельно.</p>
-        <p><a href="/actoglyph/ru/start/figma-handoff/">Как подключить навык для Codex или Claude Code</a> и проверить, у каких кнопок в макете не указано назначение.</p>
+        <p><a href="https://www.npmjs.com/package/actoglyph">CLI в npm</a> · <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph">MCP Registry</a> · <a href="https://mcpservers.org/servers/poliklot/actoglyph">mcpservers.org</a></p>
         <p>Для агентов доступны <a href="/.well-known/agent-skills/index.json">каталог навыков</a>, <a href="/actoglyph/llms.txt">карта документации</a>, <a href="/actoglyph/SKILL.md">инструкция</a> и <a href="/actoglyph/agent.json">манифест CLI и MCP</a>.</p>
-        <p><a href="https://github.com/Poliklot/actoglyph">Публичный репозиторий методологии · MIT</a> · <a href="https://www.figma.com/community/plugin/1654485530503673254">Плагин в Figma Community</a></p>
+        <p><a href="https://github.com/Poliklot/actoglyph">Публичный репозиторий методологии · MIT</a> · <a href="https://www.figma.com/community/plugin/1654485530503673254">Actoglyph Assistant в Figma Community</a> · <a href="/actoglyph/ru/check/">Проверка разметки</a></p>
       </section>
     </main>
     <footer><a href="https://github.com/Poliklot">Poliklot на GitHub</a></footer>
